@@ -16,6 +16,8 @@ const OIL_MIN_C: f64 = 40.0;
 const OIL_MAX_C: f64 = 150.0;
 const OIL_WARN_C: f64 = 125.0;
 const MPH_PER_KPH: f64 = 0.621_371;
+const GEIGER_MAX_CPM: f64 = 100.0;
+const GEIGER_WARN_CPM: f64 = 60.0;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Turn {
@@ -62,6 +64,9 @@ pub struct Readings {
     pub oil_text: String,
     pub oil_ratio: f64,
     pub oil_hot: bool,
+    pub geiger_text: String,
+    pub geiger_ratio: f64,
+    pub geiger_warn: bool,
     pub test: bool,
 }
 
@@ -145,6 +150,11 @@ pub fn readings(state: &State, screen: Screen) -> Readings {
         num("oilC").unwrap_or(0.0)
     };
     let oil_round = oil.round();
+    let geiger = if test {
+        GEIGER_MAX_CPM
+    } else {
+        num("geigerCpm").unwrap_or(0.0).max(0.0)
+    };
     let turn = match t("turnSignal").as_str() {
         Some("left") => Turn::Left,
         Some("right") => Turn::Right,
@@ -204,6 +214,9 @@ pub fn readings(state: &State, screen: Screen) -> Readings {
         oil_text: format!("{}°", temperature(oil, temp_unit).round()),
         oil_ratio: (oil_round.clamp(OIL_MIN_C, OIL_MAX_C) - OIL_MIN_C) / (OIL_MAX_C - OIL_MIN_C),
         oil_hot: oil_round >= OIL_WARN_C,
+        geiger_text: format!("{}", geiger.round()),
+        geiger_ratio: geiger.clamp(0.0, GEIGER_MAX_CPM) / GEIGER_MAX_CPM,
+        geiger_warn: geiger >= GEIGER_WARN_CPM,
         test,
     }
 }

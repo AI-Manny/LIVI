@@ -73,6 +73,7 @@ Which receiver takes which field is listed in [telemetry.rs](native/crates/livi-
 | `odometerTripKm`               | number           | km       | e.g. 312.4                                                                                                                                       |
 | `drivingStatus`                | number           |          | bits 1 no video, 2 no keyboard, 4 no voice, 8 no setup, 16 short text                                                                            |
 | `ambientLux`                   | number           | lx       | e.g. 20000 by day, 5 at night                                                                                                                    |
+| `geigerCpm`                    | number           | cpm      | e.g. 25                                                                                                                                          |
 | `dimmerPct`                    | number           | %        | 0 to 100                                                                                                                                         |
 | `displayBrightness`            | number           |          | 0 to 1                                                                                                                                           |
 | `displayGamma`                 | number           |          | 0.5 to 1.5, 1 is unchanged                                                                                                                       |

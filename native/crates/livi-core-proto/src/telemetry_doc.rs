@@ -24,7 +24,7 @@ const FLATTENED: [&str; 8] = [
     "Notification",
 ];
 
-const UNITS: [(&str, &str); 15] = [
+const UNITS: [(&str, &str); 16] = [
     ("LPer100Km", "l/100 km"),
     ("Kph", "km/h"),
     ("Kpa", "kPa"),
@@ -40,6 +40,7 @@ const UNITS: [(&str, &str); 15] = [
     ("C", "°C"),
     ("V", "V"),
     ("M", "m"),
+    ("Cpm", "cpm"),
 ];
 
 struct Field {

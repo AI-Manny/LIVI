@@ -67,6 +67,7 @@
 //! | lambda, afr                         | ✓    | ·            | ·               | ·             |
 //! | batteryV                            | ✓    | ·            | ·               | ·             |
 //! | ambientLux                          | ✓    | ·            | ·               | ·             |
+//! | geigerCpm                           | ✓    | ·            | ·               | ·             |
 //! | dimmerPct                           | ✓    | ·            | ·               | ·             |
 //! | displayBrightness, displayGamma     | ✓    | ·            | ·               | ·             |
 //! | displayContrast, displayColorR/G/B  | ✓    | ·            | ·               | ·             |
@@ -256,6 +257,9 @@ pub struct TelemetrySnapshot {
     pub driving_status: Option<u32>,
     /// Values: e.g. 20000 by day, 5 at night
     pub ambient_lux: Option<f64>,
+    /// Counts per minute from a Geiger counter.
+    /// Values: e.g. 25
+    pub geiger_cpm: Option<f64>,
     /// The dimmer of the panel lights.
     /// Values: 0 to 100
     pub dimmer_pct: Option<f64>,

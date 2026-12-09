@@ -348,6 +348,9 @@ pub fn fill(d: &DashState<'_>, mut v: DashView) {
     d.set_oil_text(r.oil_text.clone().into());
     d.set_oil_ratio(r.oil_ratio as f32);
     d.set_oil_hot(r.oil_hot);
+    d.set_geiger_text(r.geiger_text.clone().into());
+    d.set_geiger_ratio(r.geiger_ratio as f32);
+    d.set_geiger_warn(r.geiger_warn);
     let accent = v.accent.as_deref().and_then(hex);
     d.set_has_accent(accent.is_some());
     d.set_accent(accent.unwrap_or_default());

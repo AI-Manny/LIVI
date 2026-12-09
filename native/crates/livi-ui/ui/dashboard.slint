@@ -169,6 +169,17 @@ export component Dashboard inherits Rectangle {
             warn: DashState.oil-hot;
         }
         Level {
+            // GrainOutlined stands in for a radiation reading until a dedicated icon exists.
+            x: root.left + 140 * root.u;
+            y: root.top + 690 * root.u;
+            height: 24 * root.u;
+            u: root.u;
+            icon: @image-url("icons/GrainOutlined.svg");
+            ratio: DashState.geiger-ratio;
+            value: DashState.geiger-text + " cpm";
+            warn: DashState.geiger-warn;
+        }
+        Level {
             x: root.left + 1140 * root.u - self.width;
             y: root.top + 660 * root.u;
             height: 24 * root.u;
